@@ -160,6 +160,68 @@
     padding:1px 4px;word-break:break-all;
   }
 
+  /* ---------- ai roster ---------- */
+  .ai-list{display:flex;flex-direction:column;gap:7px;margin-top:12px}
+  .ai-card{
+    display:flex;align-items:flex-start;gap:9px;
+    background:linear-gradient(180deg,#fffdff,#faf7ff);
+    border:1px solid var(--line);border-radius:15px;padding:10px 11px;
+  }
+  .ai-av{
+    width:28px;height:28px;flex:0 0 28px;border-radius:50%;display:grid;place-items:center;
+    font-size:11.5px;font-weight:800;margin-top:1px;
+  }
+  .ai-txt{flex:1 1 auto;min-width:0}
+  .ai-nm{margin:0;font-size:12px;font-weight:750;letter-spacing:-.01em;display:flex;flex-wrap:wrap;align-items:center;gap:5px}
+  .ai-nm em{font-style:normal;font-weight:600;color:var(--muted);font-size:10.5px}
+  .ai-tag{
+    font-size:9.5px;font-weight:800;padding:3px 7px;border-radius:999px;
+    white-space:nowrap;border:1px solid transparent;
+  }
+  .ai-tag.ok{background:#eafaf1;color:#25855a;border-color:#cdeedb}
+  .ai-tag.wait{background:#fff4e2;color:#b57719;border-color:#f6e2bd}
+  .ai-tag.off{background:#fdeef4;color:#c4578f;border-color:#f8dcea}
+  .ai-ds{margin:3px 0 0;font-size:10.5px;line-height:1.55;color:var(--muted)}
+  .ai-st{margin:4px 0 0;font-size:10px;font-weight:700;color:var(--violet)}
+  .ai-edit{
+    flex:0 0 auto;appearance:none;font-family:inherit;font-size:11px;line-height:1;
+    color:#a79ec2;background:#fff;border:1px solid var(--line-2);border-radius:8px;
+    padding:5px 7px;cursor:pointer;
+  }
+  .ai-edit:active{transform:scale(.95)}
+  .ai-foot{margin:10px 0 0;font-size:10px;line-height:1.65;color:#a79ec2}
+  .ai-add{margin-top:9px}
+  .agent-form{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+  .agent-form[hidden]{display:none!important}
+  .agent-form .row{display:flex;gap:6px}
+  .agent-form input,.agent-form select{
+    font-family:inherit;font-size:12px;color:var(--ink);background:#fff;
+    border:1px solid var(--line-2);border-radius:11px;padding:9px 10px;outline:none;min-width:0;
+  }
+  .agent-form input{flex:1 1 0}
+  .agent-form input:focus,.agent-form select:focus{border-color:#d6c6ff;box-shadow:0 0 0 3px rgba(123,92,240,.10)}
+  .agent-form select{
+    flex:1 1 0;appearance:none;
+    background-image:linear-gradient(45deg,transparent 50%,#a79ec2 50%),linear-gradient(135deg,#a79ec2 50%,transparent 50%);
+    background-position:calc(100% - 15px) 15px,calc(100% - 10px) 15px;
+    background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:26px;
+  }
+  .agent-form .btns{display:flex;gap:6px}
+  .agent-form .btns .add-btn{flex:1 1 auto;padding:10px}
+
+  /* ---------- capability table + architecture ---------- */
+  .cap{display:flex;gap:8px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed var(--line-2)}
+  .cap:last-child{border-bottom:none}
+  .cap .who{flex:0 0 56px;font-size:11.5px;font-weight:800;color:var(--ink-soft);padding-top:1px}
+  .cap p{margin:0;font-size:11px;line-height:1.6;color:var(--muted)}
+  .cap p b{color:var(--ink-soft)}
+  .arch{display:flex;flex-direction:column;gap:6px;margin-top:7px}
+  .arch .row{display:flex;gap:8px;align-items:flex-start;background:#fbfaff;border:1px solid var(--line);border-radius:13px;padding:9px 11px}
+  .arch .row .ai-tag{margin-top:1px;flex:0 0 auto}
+  .arch .row p{margin:0;font-size:11px;line-height:1.6;color:var(--muted)}
+  .arch .row p b{color:var(--ink-soft)}
+  .arch .row .ok{flex-basis:auto}
+
   /* ---------- stats ---------- */
   .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
   .stat{
@@ -170,15 +232,6 @@
   .stat b{display:block;font-size:19px;line-height:1.1;font-weight:800;color:var(--violet-deep)}
   .stat span{display:block;margin-top:4px;font-size:10.5px;color:var(--muted);font-weight:600;letter-spacing:-.01em}
   .stat.mine b{color:#d2568f}
-
-  .team-pills{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px}
-  .tp{
-    display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;
-    color:var(--ink-soft);background:#fbfaff;border:1px solid var(--line-2);
-    padding:6px 11px 6px 7px;border-radius:999px;
-  }
-  .tp .av{width:18px;height:18px;font-size:10px;border-radius:50%;display:grid;place-items:center;font-weight:800}
-  .tp em{font-style:normal;color:var(--muted);font-weight:500}
 
   /* ---------- tabs ---------- */
   .tabs{display:flex;gap:7px;overflow-x:auto;padding:2px;scrollbar-width:none}
@@ -386,7 +439,7 @@
         <h1>글래드 AI 오피스</h1>
       </div>
     </div>
-    <p class="sub">현정의 1인 AI 오피스 · 피클 · DOT · 클로드가 함께 일하고 있어요</p>
+    <p class="sub">현정의 1인 AI 오피스 · 피클 · DOT · 클로드 · 뮤즈가 함께 일하고 있어요</p>
     <div class="badges">
       <span class="badge wait" id="connBadge"><span class="dt"></span><span id="connText">연결 확인 중…</span></span>
       <span class="badge ghost">👑 대표 현정</span>
@@ -433,8 +486,8 @@
 
   <section class="panel">
     <div class="panel-head">
-      <h2>AI 비서 3명이 사무실에 있어요</h2>
-      <span class="count-pill" id="teamCount">3명 근무 중</span>
+      <h2 id="rosterTitle">AI 비서 4명이 사무실에 있어요</h2>
+      <span class="count-pill" id="teamCount">4명 근무 중</span>
     </div>
     <div class="stats">
       <div class="stat"><b id="nOpen">0</b><span>오늘 할 일</span></div>
@@ -442,11 +495,34 @@
       <div class="stat"><b id="nDone">0</b><span>완료</span></div>
       <div class="stat mine"><b id="nMine">0</b><span>내 차례</span></div>
     </div>
-    <div class="team-pills">
-      <span class="tp"><span class="av" style="background:#ffe6f1;color:#d2508f">피</span>피클 <em>· 실무·조사</em> <span class="tpst" data-who="피클"></span></span>
-      <span class="tp"><span class="av" style="background:#e4f1ff;color:#2f7bd6">D</span>DOT <em>· 총괄·기획</em> <span class="tpst" data-who="DOT"></span></span>
-      <span class="tp"><span class="av" style="background:#e6f7ee;color:#2f9d6b">C</span>클로드 <em>· 전략·검증</em> <span class="tpst" data-who="클로드"></span></span>
+    <div class="ai-list" id="aiRoster"></div>
+    <div class="ai-add">
+      <button class="linkbtn" type="button" id="agentFormToggle">＋ AI 비서 추가 · 역할 바꾸기</button>
+      <form class="agent-form" id="agentForm" autocomplete="off" hidden>
+        <div class="row">
+          <select id="agentTarget" aria-label="고칠 AI">
+            <option value="new">＋ 새 AI 추가</option>
+          </select>
+        </div>
+        <div class="row">
+          <input id="agentName" type="text" maxlength="20" placeholder="이름 (예: 뮤즈)" aria-label="이름" />
+          <input id="agentRole" type="text" maxlength="24" placeholder="역할 (예: 콘텐츠·기획)" aria-label="역할" />
+        </div>
+        <div class="row">
+          <select id="agentLink" aria-label="연결 방식">
+            <option value="direct">직접 읽고 씀</option>
+            <option value="gpt">요청할 때만 (REST)</option>
+            <option value="none">자동 감시 불가</option>
+          </select>
+        </div>
+        <div class="btns">
+          <button class="add-btn" type="submit">저장</button>
+          <button class="a-btn plain" type="button" id="agentDelete" hidden>삭제</button>
+          <button class="a-btn plain" type="button" id="agentCancel">닫기</button>
+        </div>
+      </form>
     </div>
+    <p class="ai-foot">초록 <b>직접 읽고 씀</b> · 노랑 <b>요청할 때만</b> · 분홍 <b>자동 감시 불가</b> — GitHub Pages 정적 페이지라 뒤에서 혼자 지켜보는 AI는 없어요. 자세한 건 <b>AI 연동 가이드</b>의 ‘서버 연동 구조’ 단계에 적어 뒀습니다.</p>
   </section>
 
   <div class="banner" id="banner">
@@ -485,12 +561,7 @@
 
       <div class="messages" id="messages" aria-live="polite"></div>
 
-      <div class="chips" id="senderChips" aria-label="보내는 사람">
-        <button class="chip" data-sender="현정" aria-pressed="true" type="button">대표(현정)</button>
-        <button class="chip" data-sender="피클" aria-pressed="false" type="button">피클</button>
-        <button class="chip" data-sender="DOT" aria-pressed="false" type="button">DOT</button>
-        <button class="chip" data-sender="클로드" aria-pressed="false" type="button">클로드</button>
-      </div>
+      <div class="chips" id="senderChips" aria-label="보내는 사람"></div>
 
       <div class="chips" aria-label="빠른 메모">
         <button class="chip quick" type="button" data-quick="오늘 할 일 완료!">오늘 할 일 완료!</button>
@@ -538,40 +609,59 @@
   <section class="panel view" id="view-guide" role="tabpanel" aria-labelledby="tab-guide" hidden>
     <div class="panel-head">
       <h2>AI 연동 가이드</h2>
-      <span class="count-pill">DOT(ChatGPT) 연결</span>
+      <span class="count-pill">UID 하나면 끝</span>
+    </div>
+
+    <div class="warn" style="margin:0 0 14px">
+      <b>순서대로 하시면 됩니다.</b> ① 맨 위 카드에서 <b>Google로 로그인</b> → ② <b>UID 복사</b> → ③ 아래 1단계 규칙에서 <b>YOUR_UID_HERE</b> 자리에 붙여넣기 → ④ Firestore에 <b>게시</b>. 규칙이 잠긴 동안 화면이 비어 보이는 건 정상이고, 로그인하면 다시 채워집니다.
     </div>
 
     <div class="step">
       <div class="n">1</div>
       <div class="c">
-        <h4>Firestore 데이터베이스 만들기</h4>
-        <p><b>이미 만들어져 있으면 이 단계는 건너뛰세요.</b> 새로 만들 때는 Firebase 콘솔 → 프로젝트 <b>glad-office</b> → <b>Firestore Database</b> → <b>데이터베이스 만들기</b>, 위치 <b>asia-northeast3 (서울)</b>, 모드는 <b>프로덕션 모드</b>입니다.</p>
-        <a class="linkbtn" href="https://console.firebase.google.com/project/glad-office/firestore" target="_blank" rel="noopener">Firebase 콘솔 열기 ↗</a>
+        <h4>Firestore 보안 규칙 — 대표님 UID만</h4>
+        <p>Firebase 콘솔 → <b>Firestore Database</b> → <b>규칙</b> 탭에 아래를 붙여넣고 <b>게시</b>하세요. <b>messages · tasks · agents</b> 세 곳만 로그인한 대표님 UID에 열리고, 나머지는 모두 잠깁니다.</p>
+        <div class="code"><button class="copy" type="button" data-copy="rules">복사</button><span id="rulesCode"></span></div>
+        <div class="warn"><b>YOUR_UID_HERE</b> 를 지우고 위 카드에서 복사한 내 UID를 따옴표 안에 넣으세요. 게시한 뒤에는 이 화면에서도 <b>Google 로그인이 된 상태</b>여야 채팅·할 일이 읽히고 쓰입니다. 링크를 아는 다른 사람은 못 봅니다.</div>
+        <a class="linkbtn" href="https://console.firebase.google.com/project/glad-office/firestore/rules" target="_blank" rel="noopener">규칙 편집기 열기 ↗</a>
       </div>
     </div>
 
     <div class="step">
       <div class="n">2</div>
       <div class="c">
-        <h4>보안 규칙 붙여넣기</h4>
-        <p>Firestore → <b>규칙</b> 탭에 아래를 그대로 붙여넣고 <b>게시</b>. 이 오피스의 채팅·할 일만 열리고 나머지는 모두 잠깁니다.<br><b>테스트 모드</b>로 만든 데이터베이스는 약 30일 뒤에 스스로 잠기니, 그 전에 꼭 이 규칙으로 바꿔 주세요.</p>
-        <div class="code"><button class="copy" type="button" data-copy="rules">복사</button><span id="rulesCode">rules_version = '2';
-service cloud.firestore {
-  match /databases/{database}/documents {
-    match /messages/{doc} { allow read, create: if true; }
-    match /tasks/{doc}    { allow read, create, update: if true; }
-    match /{document=**}  { allow read, write: if false; }
-  }
-}</span></div>
-        <div class="warn">이 규칙은 <b>링크를 아는 사람</b>이 오피스 채팅을 읽고 쓸 수 있는 형태예요. 외부에 공개하고 싶지 않으면 말씀해 주세요 — 비밀번호 잠금이나 로그인 제한을 붙여 드릴게요.</div>
+        <h4>AI 비서 4명 — 지금 실제로 되는 것</h4>
+        <div class="cap"><div class="who">피클</div><p><b>직접 읽고 씀.</b> 대표님이 시키실 때, 그리고 정기 점검 때 이 오피스를 실제로 읽고 씁니다.</p></div>
+        <div class="cap"><div class="who">DOT</div><p><b>요청할 때만.</b> 커스텀 GPT의 Actions(REST)로 부를 수 있지만 대화에서 시킬 때만 움직입니다. UID 규칙이 켜지면 인증 없는 GPT 호출은 <b>403</b>으로 막힙니다.</p></div>
+        <div class="cap"><div class="who">클로드</div><p><b>자동 감시 불가.</b> 클로드 웹·앱에는 이 오피스로 들어오는 통로가 없습니다. 원고를 붙여 넣고 물어볼 때만 도와줍니다.</p></div>
+        <div class="cap"><div class="who">뮤즈</div><p><b>자동 감시 불가.</b> 이름만 등록된 상태입니다. 역할과 연결 방식은 위 카드의 ✎에서 직접 정해 주세요.</p></div>
+        <p style="margin-top:8px">이름·역할은 카드의 <b>✎</b>에서 바꾸고 새 AI도 추가할 수 있어요. 저장한 내용은 이 기기와, 로그인 상태에서는 Firestore <b>agents</b>에도 함께 남습니다.</p>
       </div>
     </div>
 
     <div class="step">
       <div class="n">3</div>
       <div class="c">
-        <h4>ChatGPT에서 GPT 액션 만들기</h4>
+        <h4>서버 연동 구조 &amp; 제한 사항</h4>
+        <p>이 페이지는 <b>GitHub Pages의 정적 페이지</b>입니다. 서버가 없어서, 시키지 않아도 뒤에서 Firestore를 지켜보는 AI는 <b>없습니다</b>. 규칙을 대표님 UID로 잠그면 바깥에서 오는 인증 없는 호출은 모두 막힙니다.</p>
+        <div class="arch">
+          <div class="row"><span class="ai-tag ok">지금 됨</span><p><b>이 화면</b> — 로그인한 대표님 세션으로 채팅·할 일을 실시간으로 읽고 씁니다.</p></div>
+          <div class="row"><span class="ai-tag ok">지금 됨</span><p><b>피클</b> — 대표님이 시키실 때·정기 점검 때 Firestore를 읽고 씁니다(권한은 피클 쪽에 있어요).</p></div>
+          <div class="row"><span class="ai-tag ok">지금 됨</span><p><b>Slack(GLAD)</b> — 슬랙에서 시키면 피클이 대신 읽고 씁니다. 서버가 필요한 부분을 피클이 들고 있어서 바로 됩니다.</p></div>
+          <div class="row"><span class="ai-tag wait">조건부</span><p><b>DOT(ChatGPT)</b> — 커스텀 GPT Actions로 부를 때만. 자동 감시는 없고, UID 규칙이 켜지면 릴레이 없이는 403입니다.</p></div>
+          <div class="row"><span class="ai-tag off">안 됨</span><p><b>클로드 · 뮤즈</b> — 웹/앱에는 이 오피스로 들어오는 통로가 없습니다. 백그라운드 감시·자동 답장은 불가능합니다.</p></div>
+        </div>
+        <p style="margin-top:10px">DOT·뮤즈·클로드가 <b>잠긴 오피스에 들어오게</b> 하려면 통로가 하나 필요합니다. 남은 방법은 <b>경량 릴레이 서버</b>입니다 — Firebase Cloud Functions나 Cloud Run에 비밀 토큰을 두고 GPT Actions가 <b>Authorization: Bearer &lt;토큰&gt;</b>으로 들어오게 하는 구조예요. <b>아직 배포하지 않았습니다.</b> 원하시면 피클이 만들어 드립니다.</p>
+        <div class="code"><button class="copy" type="button" data-copy="relay">복사</button><span id="relayCode"></span></div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="n">4</div>
+      <div class="c">
+        <h4>ChatGPT에서 GPT 액션 만들기 (릴레이를 만들었을 때)</h4>
         <p>ChatGPT → <b>GPT 만들기</b> → <b>Configure</b> → <b>Actions</b> → <b>Create new action</b> → <b>Schema</b>에 아래 스키마를 붙여넣으세요. 인증은 <b>API Key</b>, 이름 <b>key</b>, 값은 Firebase 웹 API 키, 위치는 <b>Query</b>입니다.</p>
+        <div class="warn">이 스키마는 <b>Firestore REST를 직접</b> 부르는 형태예요. 1단계처럼 UID 규칙을 켜면 인증이 없어 <b>403</b>이 납니다. 3단계 릴레이를 만들면 서버 주소와 <b>Bearer 토큰</b> 방식으로 바꿔야 합니다.</div>
         <div class="code"><button class="copy" type="button" data-copy="schema">복사</button><span id="schemaPreview">스키마 불러오는 중…</span></div>
         <a class="linkbtn" href="./openapi-gpt-action.json" target="_blank" rel="noopener" id="schemaLink">openapi-gpt-action.json 열기 ↗</a>
         <button class="linkbtn" type="button" data-copy="schemaFile">스키마 전체 복사</button>
@@ -579,7 +669,7 @@ service cloud.firestore {
     </div>
 
     <div class="step">
-      <div class="n">4</div>
+      <div class="n">5</div>
       <div class="c">
         <h4>Firestore REST 엔드포인트</h4>
         <p>DOT이 메시지를 읽고 쓰는 주소입니다.</p>
@@ -592,11 +682,11 @@ service cloud.firestore {
    "text":{"stringValue":"대표님, 오늘 우선순위 정리했습니다."},
    "channel":{"stringValue":"총괄지시"},
    "createdAt":{"timestampValue":"2026-12-18T02:30:00Z"}}}'</span></div>
-        <p style="margin-top:8px">보낼 때 <b>createdAt</b>을 꼭 넣어야 채팅에 시간 순서대로 보여요. <b>channel</b>은 총괄지시 · 글래드의원 · 연우교육 · 가정관리 중 하나, <b>sender</b>는 피클 · DOT · 클로드 · 현정 중 하나입니다.</p>
+        <p style="margin-top:8px">보낼 때 <b>createdAt</b>을 꼭 넣어야 채팅에 시간 순서대로 보여요. <b>channel</b>은 총괄지시 · 글래드의원 · 연우교육 · 가정관리 중 하나, <b>sender</b>는 AI 비서 이름이나 현정입니다.</p>
       </div>
     </div>
 
-    <p class="foot">글래드 AI 오피스 · Firebase 프로젝트 glad-office · GitHub Pages<br>이 페이지는 실시간으로 같은 데이터를 보고 있어요.</p>
+    <p class="foot">글래드 AI 오피스 · Firebase 프로젝트 glad-office · GitHub Pages<br>UID 규칙을 게시하면 이 오피스는 대표님 계정에만 열립니다.</p>
   </section>
 
 </div>
@@ -604,7 +694,7 @@ service cloud.firestore {
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import {
-  getFirestore, collection, addDoc, onSnapshot, serverTimestamp, doc, updateDoc
+  getFirestore, collection, addDoc, onSnapshot, serverTimestamp, doc, updateDoc, setDoc, deleteDoc
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 import {
   getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect,
@@ -621,13 +711,102 @@ const firebaseConfig = {
 };
 
 const CHANNELS = ["총괄지시", "글래드의원", "연우교육", "가정관리"];
-const SENDERS = ["현정", "피클", "DOT", "클로드"];
-const AVATAR = {
-  "현정":    { ch: "현", bg: "#efe6ff", fg: "#6b4fd8" },
-  "피클":    { ch: "피", bg: "#ffe6f1", fg: "#d2508f" },
-  "DOT":     { ch: "D",  bg: "#e4f1ff", fg: "#2f7bd6" },
-  "클로드":  { ch: "C",  bg: "#e6f7ee", fg: "#2f9d6b" }
+const OWNER_NAME = "현정";
+
+/* ============================================================
+   AI 로스터 — 여기만 고치면 화면·보드·보내는 사람 목록에 모두 반영됩니다.
+   link: "direct" 실제로 읽고 씀 | "gpt" 요청할 때만(REST) | "none" 들어오는 통로 없음
+   추가/수정은 화면의 ‘AI 비서 추가 · 역할 바꾸기’에서도 할 수 있어요(Firestore agents).
+   ============================================================ */
+const AI_ROSTER = [
+  {
+    id: "pickle", name: "피클", role: "실무·조사", ch: "피", bg: "#ffe6f1", fg: "#d2508f",
+    link: "direct",
+    desc: "시키실 때와 정기 점검 때 이 오피스를 직접 읽고 씁니다."
+  },
+  {
+    id: "dot", name: "DOT", role: "총괄·기획", ch: "D", bg: "#e4f1ff", fg: "#2f7bd6",
+    link: "gpt",
+    desc: "커스텀 GPT Actions로 부를 때만 움직입니다. 혼자 지켜보지는 못해요."
+  },
+  {
+    id: "claude", name: "클로드", role: "전략·검증", ch: "C", bg: "#e6f7ee", fg: "#2f9d6b",
+    link: "none",
+    desc: "클로드 웹·앱에는 이 오피스로 들어오는 통로가 없습니다."
+  },
+  {
+    id: "muse", name: "뮤즈", role: "역할 미정", ch: "M", bg: "#f3ecff", fg: "#7b5cf0",
+    link: "none",
+    desc: "이름만 등록된 상태예요. ✎를 눌러 역할과 연결 방식을 정해 주세요."
+  }
+];
+const LINK_INFO = {
+  direct: { label: "직접 읽고 씀", tone: "ok" },
+  gpt:    { label: "요청할 때만", tone: "wait" },
+  none:   { label: "자동 감시 불가", tone: "off" }
 };
+const AGENT_KEY = "gladOffice.agents.v1";
+const AGENT_PALETTE = [
+  { bg: "#f3ecff", fg: "#7b5cf0" }, { bg: "#ffeef6", fg: "#d2568f" },
+  { bg: "#e8f3ff", fg: "#2f7bd6" }, { bg: "#e9f8ef", fg: "#2f9d6b" },
+  { bg: "#fff2e2", fg: "#c07a1c" }, { bg: "#f0f0fb", fg: "#6a6ab8" }
+];
+
+/* 보안 규칙 — 화면 (AI 연동 가이드)과 저장소 firestore.rules 가 같은 내용입니다. */
+const RULES_TEMPLATE = `rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // 대표님 UID만 열립니다. YOUR_UID_HERE 를 지우고 위 카드에서 복사한 UID를 붙여넣으세요.
+    function isOwner() {
+      return request.auth != null && request.auth.uid == 'YOUR_UID_HERE';
+    }
+
+    match /messages/{doc} { allow read, create, update, delete: if isOwner(); }
+    match /tasks/{doc}    { allow read, create, update, delete: if isOwner(); }
+    match /agents/{doc}   { allow read, create, update, delete: if isOwner(); }
+
+    match /{document=**} { allow read, write: if false; }
+  }
+}`;
+
+/* 릴레이 서버 골격 — 아직 배포하지 않았습니다 (참고용) */
+const RELAY_SNIPPET = `// 경량 릴레이 서버 골격 — 아직 배포하지 않았습니다 (Cloud Run / Cloud Functions)
+// 역할: GPT Actions가 비밀 토큰을 들고 들어오면, 서버가 대표님 권한으로 Firestore를 대신 읽고 씁니다.
+const express = require("express");
+const app = express();
+app.use(express.json());
+
+const TOKEN = process.env.RELAY_TOKEN;    // 길게 만든 임의 문자열 (GPT Actions 인증에 넣을 값)
+const OWNER_UID = process.env.OWNER_UID;  // 위 카드에서 복사한 대표님 UID
+
+// 1) Firebase Admin SDK를 서비스 계정 키로 초기화합니다 (키는 서버에만 보관).
+//    const admin = require("firebase-admin");
+//    admin.initializeApp({ credential: admin.credential.cert(serviceAccount) });
+//    const db = admin.firestore();
+
+app.use((req, res, next) => {
+  if (req.get("authorization") !== "Bearer " + TOKEN) return res.status(401).json({ error: "unauthorized" });
+  next();
+});
+
+app.get("/messages", async (req, res) => {
+  // 서비스 계정은 보안 규칙을 우회합니다. 그래서 대표님 확인은 이 서버가 직접 합니다.
+  if (!OWNER_UID) return res.status(500).json({ error: "OWNER_UID missing" });
+  const snap = await db.collection("messages").orderBy("createdAt").limit(50).get();
+  res.json(snap.docs.map(d => ({ id: d.id, ...d.data() })));
+});
+
+app.post("/messages", async (req, res) => {
+  const body = req.body || {};
+  if (!body.text) return res.status(400).json({ error: "text required" });
+  const ref = await db.collection("messages").add({
+    sender: body.sender || "DOT", text: body.text, channel: body.channel || "총괄지시", createdAt: new Date()
+  });
+  res.json({ id: ref.id });
+});
+
+app.listen(process.env.PORT || 8080);`;
 const LOCAL_KEY = "gladOffice.local.v1";
 const SEED_KEY = "gladOffice.seeded.v1";
 
@@ -646,7 +825,11 @@ const el = {
   authAltRow: $("authAltRow"), googleLoginBtn: $("googleLoginBtn"), redirectLoginBtn: $("redirectLoginBtn"),
   authAvatar: $("authAvatar"), authName: $("authName"), authEmail: $("authEmail"), authUid: $("authUid"),
   copyUidBtn: $("copyUidBtn"), signOutBtn: $("signOutBtn"),
-  authMsg: $("authMsg"), authDomainNote: $("authDomainNote")
+  authMsg: $("authMsg"), authDomainNote: $("authDomainNote"),
+  rosterTitle: $("rosterTitle"), aiRoster: $("aiRoster"),
+  agentFormToggle: $("agentFormToggle"), agentForm: $("agentForm"),
+  agentTarget: $("agentTarget"), agentName: $("agentName"), agentRole: $("agentRole"),
+  agentLink: $("agentLink"), agentDelete: $("agentDelete"), agentCancel: $("agentCancel")
 };
 
 const state = {
@@ -657,7 +840,7 @@ const state = {
   tasks: []
 };
 
-let app = null, db = null, unsubMsgs = null, unsubTasks = null, subscribed = false;
+let app = null, db = null, unsubMsgs = null, unsubTasks = null, unsubAgents = null, subscribed = false;
 let auth = null, authUser = null;
 
 /* ---------------- local fallback storage ---------------- */
@@ -682,6 +865,7 @@ function normRole(v) {
   if (["피클", "pickle", "Pickle"].includes(s)) return "피클";
   if (["DOT", "dot", "Dot", "닷"].includes(s)) return "DOT";
   if (["클로드", "claude", "Claude"].includes(s)) return "클로드";
+  if (["뮤즈", "muse", "Muse"].includes(s)) return "뮤즈";
   if (["현정", "대표", "글래드", "대표(현정)", "나"].includes(s)) return "현정";
   return s || "현정";
 }
@@ -707,6 +891,232 @@ function toDate(ts) {
   return null;
 }
 
+/* ---------------- AI 로스터 ---------------- */
+let remoteAgents = [];
+let agentOverrides = {};
+try { agentOverrides = JSON.parse(localStorage.getItem(AGENT_KEY) || "{}") || {}; } catch { agentOverrides = {}; }
+let rosterCache = [];
+
+function defaultDesc(a) {
+  if (a.link === "direct") return "시키실 때·정기 점검 때 이 오피스를 직접 읽고 씁니다.";
+  if (a.link === "gpt") return "REST를 부를 수 있는 통로가 있을 때, 대화에서 시킬 때만 움직입니다.";
+  return "이 오피스로 들어오는 통로가 없어 혼자 지켜보지는 못합니다.";
+}
+
+function computeRoster() {
+  const byId = new Map();
+  AI_ROSTER.forEach(a => byId.set(a.id, { ...a }));
+
+  for (const id of Object.keys(agentOverrides)) {
+    const v = agentOverrides[id];
+    if (!v) continue;
+    const base = byId.get(id);
+    if (base) {
+      byId.set(id, {
+        ...base,
+        name: String(v.name || base.name),
+        role: String(v.role || base.role),
+        link: LINK_INFO[v.link] ? v.link : base.link
+      });
+    } else {
+      byId.set(id, {
+        id,
+        name: String(v.name || id),
+        role: String(v.role || "역할 미정"),
+        link: LINK_INFO[v.link] ? v.link : "none",
+        custom: true
+      });
+    }
+  }
+
+  for (const v of remoteAgents) {
+    if (!v || !v.id) continue;
+    const base = byId.get(v.id) || { id: v.id, custom: true };
+    byId.set(v.id, {
+      ...base,
+      name: String(v.name || base.name || v.id),
+      role: String(v.role || base.role || "역할 미정"),
+      link: LINK_INFO[v.link] ? v.link : (base.link || "none")
+    });
+  }
+
+  const list = [...byId.values()];
+  list.forEach((a, i) => {
+    const p = AGENT_PALETTE[i % AGENT_PALETTE.length];
+    a.ch = a.ch || String(a.name || "?").slice(0, 1);
+    a.bg = a.bg || p.bg;
+    a.fg = a.fg || p.fg;
+    a.link = LINK_INFO[a.link] ? a.link : "none";
+    a.role = a.role || "역할 미정";
+  });
+  return list;
+}
+
+function rosterAgents() {
+  if (!rosterCache.length) rosterCache = computeRoster();
+  return rosterCache;
+}
+function invalidateRoster() { rosterCache = []; lastRosterSig = ""; }
+
+function avatarFor(name) {
+  const a = rosterAgents().find(x => x.name === name);
+  if (a) return { ch: a.ch, bg: a.bg, fg: a.fg };
+  if (name === OWNER_NAME) return { ch: "현", bg: "#efe6ff", fg: "#6b4fd8" };
+  return { ch: String(name || "?").slice(0, 1), bg: "#f1eefb", fg: "#7b6f9c" };
+}
+
+let lastRosterSig = "";
+function renderRoster() {
+  const list = rosterAgents();
+  el.aiRoster.textContent = "";
+
+  for (const a of list) {
+    const card = document.createElement("div");
+    card.className = "ai-card";
+
+    const av = document.createElement("div");
+    av.className = "ai-av";
+    av.style.background = a.bg;
+    av.style.color = a.fg;
+    av.textContent = a.ch;
+
+    const txt = document.createElement("div");
+    txt.className = "ai-txt";
+
+    const nm = document.createElement("p");
+    nm.className = "ai-nm";
+    const nmText = document.createElement("span");
+    nmText.textContent = a.name;
+    const roleEl = document.createElement("em");
+    roleEl.textContent = "· " + a.role;
+    const info = LINK_INFO[a.link] || LINK_INFO.none;
+    const tag = document.createElement("span");
+    tag.className = "ai-tag " + info.tone;
+    tag.textContent = info.label;
+    nm.append(nmText, roleEl, tag);
+
+    const ds = document.createElement("p");
+    ds.className = "ai-ds";
+    ds.textContent = a.desc || defaultDesc(a);
+
+    txt.append(nm, ds);
+
+    const doing = state.tasks.filter(t => t.assignee === a.name && t.status === "doing").length;
+    const todo = state.tasks.filter(t => t.assignee === a.name && t.status === "todo").length;
+    if (doing || todo) {
+      const st = document.createElement("p");
+      st.className = "ai-st";
+      st.textContent = [doing ? "진행 " + doing : "", todo ? "대기 " + todo : ""].filter(Boolean).join(" · ");
+      txt.appendChild(st);
+    }
+
+    const edit = document.createElement("button");
+    edit.type = "button";
+    edit.className = "ai-edit";
+    edit.dataset.agent = a.id;
+    edit.setAttribute("aria-label", a.name + " 역할 바꾸기");
+    edit.textContent = "✎";
+
+    card.append(av, txt, edit);
+    el.aiRoster.appendChild(card);
+  }
+
+  el.rosterTitle.textContent = `AI 비서 ${list.length}명이 사무실에 있어요`;
+  el.teamCount.textContent = `${list.length}명 근무 중`;
+
+  const sig = list.map(a => a.id + ":" + a.name + ":" + a.role + ":" + a.link).join("|");
+  if (sig !== lastRosterSig) {
+    lastRosterSig = sig;
+    renderSenderChips(list);
+    renderAssigneeOptions(list);
+    renderAgentTargetOptions(list);
+  }
+}
+
+function renderSenderChips(list) {
+  const names = [OWNER_NAME, ...list.map(a => a.name)];
+  if (!names.includes(state.sender)) state.sender = OWNER_NAME;
+  el.senderChips.textContent = "";
+  names.forEach(n => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "chip";
+    b.dataset.sender = n;
+    b.setAttribute("aria-pressed", String(n === state.sender));
+    b.textContent = n === OWNER_NAME ? "대표(현정)" : n;
+    el.senderChips.appendChild(b);
+  });
+  el.msgInput.placeholder = `${state.sender} 이름으로 협업 메모를 남기세요`;
+}
+
+function renderAssigneeOptions(list) {
+  const cur = el.taskAssignee.value;
+  const names = [...list.map(a => a.name), OWNER_NAME];
+  el.taskAssignee.textContent = "";
+  names.forEach(n => {
+    const o = document.createElement("option");
+    o.value = n;
+    o.textContent = n;
+    el.taskAssignee.appendChild(o);
+  });
+  if (names.includes(cur)) el.taskAssignee.value = cur;
+}
+
+function renderAgentTargetOptions(list) {
+  const cur = el.agentTarget.value || "new";
+  el.agentTarget.textContent = "";
+  const first = document.createElement("option");
+  first.value = "new";
+  first.textContent = "＋ 새 AI 추가";
+  el.agentTarget.appendChild(first);
+  list.forEach(a => {
+    const o = document.createElement("option");
+    o.value = a.id;
+    o.textContent = a.name + " · " + a.role;
+    el.agentTarget.appendChild(o);
+  });
+  el.agentTarget.value = [...el.agentTarget.options].some(o => o.value === cur) ? cur : "new";
+}
+
+function fillAgentForm(id) {
+  const a = id && id !== "new" ? rosterAgents().find(x => x.id === id) : null;
+  el.agentTarget.value = a ? a.id : "new";
+  el.agentName.value = a ? a.name : "";
+  el.agentRole.value = a && a.role !== "역할 미정" ? a.role : "";
+  el.agentLink.value = a ? a.link : "none";
+  el.agentDelete.hidden = !(a && !AI_ROSTER.some(d => d.id === a.id));
+}
+
+async function saveAgent(payload) {
+  const id = payload.id || ("ai-" + Date.now().toString(36));
+  agentOverrides[id] = { id, name: payload.name, role: payload.role, link: payload.link };
+  try { localStorage.setItem(AGENT_KEY, JSON.stringify(agentOverrides)); } catch {}
+  invalidateRoster();
+
+  let where = "이 기기에 저장했어요";
+  if (state.mode === "live") {
+    try {
+      await setDoc(doc(db, "agents", id), {
+        name: payload.name, role: payload.role, link: payload.link, updatedAt: serverTimestamp()
+      }, { merge: true });
+      where = "오피스에 저장했어요";
+    } catch {
+      where = "이 기기에만 저장했어요 (오피스 권한이 막혀 있어요)";
+    }
+  }
+  renderRoster();
+  return where;
+}
+
+async function removeAgent(id) {
+  delete agentOverrides[id];
+  try { localStorage.setItem(AGENT_KEY, JSON.stringify(agentOverrides)); } catch {}
+  remoteAgents = remoteAgents.filter(a => a.id !== id);
+  invalidateRoster();
+  if (state.mode === "live") { try { await deleteDoc(doc(db, "agents", id)); } catch {} }
+  renderRoster();
+}
+
 /* ---------------- connection UI ---------------- */
 function setConn(kind, text) {
   el.connBadge.className = "badge " + kind;
@@ -722,7 +1132,11 @@ function hideBanner() { el.banner.classList.remove("show"); }
 
 function describeError(err) {
   const code = (err && err.code) || "";
-  if (code.includes("permission-denied")) return "권한이 막혀 있어요 (permission-denied) — Firestore 규칙을 확인해 주세요.";
+  if (code.includes("permission-denied")) {
+    return authUser
+      ? "권한이 막혀 있어요 (permission-denied) — Firestore 규칙의 UID가 지금 로그인한 UID와 같은지 확인해 주세요."
+      : "권한이 막혀 있어요 (permission-denied) — 이 오피스는 로그인한 대표님 UID에게만 열려 있어요. 위 카드에서 Google로 로그인해 주세요.";
+  }
   if (code.includes("not-found")) return "데이터베이스를 찾을 수 없어요 (not-found) — Firestore Database 만들기가 필요해요.";
   if (code.includes("failed-precondition")) return "Firestore Database가 아직 만들어지지 않았어요.";
   if (code.includes("unavailable")) return "네트워크 또는 Firestore 서비스 연결이 지연되고 있어요.";
@@ -929,7 +1343,11 @@ function initAuth() {
     return;
   }
 
-  onAuthStateChanged(auth, (user) => renderAuth(user), (err) => {
+  onAuthStateChanged(auth, (user) => {
+    const wasSignedIn = !!authUser;
+    renderAuth(user);
+    if (user && !wasSignedIn && state.mode !== "live") retryRealtime();
+  }, (err) => {
     authNote(authErrorText(err), "warn");
   });
 
@@ -956,13 +1374,7 @@ function renderStats() {
   el.nMine.textContent = mine;
   el.boardCount.textContent = state.tasks.length + "개";
 
-  document.querySelectorAll(".tpst").forEach(node => {
-    const who = node.dataset.who;
-    const busy = state.tasks.filter(t => t.assignee === who && t.status === "doing").length;
-    const todo = state.tasks.filter(t => t.assignee === who && t.status === "todo").length;
-    node.textContent = busy ? `· 진행 ${busy}` : (todo ? `· 대기 ${todo}` : "");
-  });
-  el.teamCount.textContent = "3명 근무 중";
+  renderRoster();
 }
 
 /* ---------------- chat render ---------------- */
@@ -1013,7 +1425,7 @@ function renderMessages() {
     wrap.className = "msg" + (m.sender === "현정" ? " mine" : "");
 
     const av = document.createElement("div");
-    const style = AVATAR[m.sender] || { ch: (m.sender || "?").slice(0, 1), bg: "#f1eefb", fg: "#7b6f9c" };
+    const style = avatarFor(m.sender);
     av.className = "av";
     av.style.background = style.bg;
     av.style.color = style.fg;
@@ -1196,9 +1608,13 @@ function goLocal(reason) {
   const local = loadLocal();
   state.messages = local.messages.map(m => ({ ...m, at: toDate(m.at) }));
   state.tasks = local.tasks.map(t => ({ ...t, at: toDate(t.at) }));
-  setConn("off", "로컬 미리보기 (Firestore 대기 중)");
+  setConn("off", "로컬 미리보기 (실시간 연결 대기 중)");
   renderMessages(); renderTasks(); renderStats();
-  showBanner("Firebase 콘솔에서 Firestore Database 만들기를 완료하면 바로 실시간 저장이 시작됩니다!", reason);
+  if (!authUser && /permission-denied/.test(String(reason || ""))) {
+    showBanner("Firestore가 <b>로그인한 대표님 UID에게만</b> 열려 있어요. 위 카드에서 <b>Google로 로그인</b>하면 채팅·할 일 보드가 이어집니다.", reason);
+  } else {
+    showBanner("지금은 <b>이 기기에만</b> 저장하고 있어요. Firestore 연결이 되면 자동으로 실시간 저장으로 돌아갑니다.", reason);
+  }
 }
 
 function retryRealtime() {
@@ -1207,6 +1623,7 @@ function retryRealtime() {
   setConn("wait", "다시 연결하는 중…");
   if (unsubMsgs) { try { unsubMsgs(); } catch {} unsubMsgs = null; }
   if (unsubTasks) { try { unsubTasks(); } catch {} unsubTasks = null; }
+  if (unsubAgents) { try { unsubAgents(); } catch {} unsubAgents = null; }
   subscribe();
 }
 
@@ -1265,6 +1682,24 @@ function subscribe() {
     }
   );
   el.retryBtn.disabled = false;
+  subscribeAgents();
+}
+
+function subscribeAgents() {
+  if (!db) return;
+  try {
+    unsubAgents = onSnapshot(collection(db, "agents"),
+      (snap) => {
+        remoteAgents = snap.docs.map(d => {
+          const v = d.data() || {};
+          return { id: d.id, name: String(v.name ?? ""), role: String(v.role ?? ""), link: String(v.link ?? "none") };
+        });
+        invalidateRoster();
+        renderRoster();
+      },
+      () => { /* 규칙이 막혀 있으면 조용히 넘어갑니다 (AI 카드는 기기 저장값으로 계속 보입니다) */ }
+    );
+  } catch {}
 }
 
 /* ---------------- wiring ---------------- */
@@ -1302,6 +1737,49 @@ el.redirectLoginBtn.addEventListener("click", redirectLogin);
 el.copyUidBtn.addEventListener("click", copyUid);
 el.signOutBtn.addEventListener("click", googleSignOut);
 
+/* AI 로스터 · 카드/폼 */
+el.agentFormToggle.addEventListener("click", () => {
+  el.agentForm.hidden = !el.agentForm.hidden;
+  if (!el.agentForm.hidden) { fillAgentForm(el.agentTarget.value || "new"); el.agentName.focus(); }
+});
+el.agentCancel.addEventListener("click", () => { el.agentForm.hidden = true; });
+el.agentTarget.addEventListener("change", () => fillAgentForm(el.agentTarget.value));
+el.aiRoster.addEventListener("click", (e) => {
+  const btn = e.target.closest(".ai-edit");
+  if (!btn) return;
+  el.agentForm.hidden = false;
+  fillAgentForm(btn.dataset.agent);
+  el.agentName.focus();
+});
+el.agentForm.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const name = el.agentName.value.trim();
+  if (!name) { el.agentName.focus(); return; }
+  const target = el.agentTarget.value;
+  const submitBtn = el.agentForm.querySelector("button[type=submit]");
+  submitBtn.disabled = true;
+  const where = await saveAgent({
+    id: target === "new" ? "" : target,
+    name,
+    role: el.agentRole.value.trim() || "역할 미정",
+    link: el.agentLink.value
+  });
+  submitBtn.textContent = where;
+  setTimeout(() => { submitBtn.textContent = "저장"; submitBtn.disabled = false; }, 1800);
+  el.agentName.value = "";
+  el.agentRole.value = "";
+  fillAgentForm(target);
+});
+el.agentDelete.addEventListener("click", async () => {
+  const id = el.agentTarget.value;
+  if (!id || id === "new") return;
+  if (!confirm("이 AI 비서를 목록에서 지울까요? (채팅·할 일 기록은 그대로 남습니다)")) return;
+  el.agentDelete.disabled = true;
+  await removeAgent(id);
+  el.agentDelete.disabled = false;
+  el.agentForm.hidden = true;
+});
+
 document.querySelectorAll(".tab").forEach(tab => {
   tab.addEventListener("click", () => {
     document.querySelectorAll(".tab").forEach(t => {
@@ -1327,6 +1805,7 @@ document.querySelectorAll(".copy, .linkbtn[data-copy]").forEach(btn => {
       if (kind === "rules") text = $("rulesCode").textContent;
       else if (kind === "endpoint") text = $("endpointCode").textContent;
       else if (kind === "curl") text = $("curlCode").textContent;
+      else if (kind === "relay") text = $("relayCode").textContent;
       else if (kind === "schema") text = JSON.stringify(await (await fetch("./openapi-gpt-action.json", { cache: "no-store" })).json(), null, 2);
       else if (kind === "schemaFile") text = await (await fetch("./openapi-gpt-action.json", { cache: "no-store" })).text();
       await navigator.clipboard.writeText(text);
@@ -1355,6 +1834,10 @@ document.querySelectorAll(".copy, .linkbtn[data-copy]").forEach(btn => {
   } catch {
     el.schemaPreview.textContent = "스키마 파일을 불러오지 못했어요. 아래 링크로 열어 주세요.";
   }
+
+  /* 보안 규칙·릴레이 예시 (가이드 탭) */
+  $("rulesCode").textContent = RULES_TEMPLATE;
+  $("relayCode").textContent = RELAY_SNIPPET;
 
   setChannel("전체");
   renderStats();

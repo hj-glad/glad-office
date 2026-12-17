@@ -1,18 +1,21 @@
+// 글래드 AI 오피스 — 대표님 UID 전용 규칙
+// 사용법: Firebase 콘솔 → Firestore Database → 규칙 탭에 아래를 그대로 붙여넣고 게시.
+//        먼저 오피스 페이지에서 Google 로그인 → UID 복사 후 YOUR_UID_HERE 자리에 붙여넣기.
+// 이 파일과 페이지(AI 연동 가이드 1단계)의 규칙은 같은 내용입니다.
+
 rules_version = '2';
-// 글래드 AI 오피스 — Firestore 보안 규칙
-// 사내 채팅방(messages)과 할 일 보드(tasks)만 열고 나머지는 모두 잠급니다.
-// 주의: 링크를 아는 사람은 읽고 쓸 수 있는 규칙입니다. 외부 공개를 막으려면
-// Firebase Auth 로그인 제한이나 별도 잠금을 추가하세요.
 service cloud.firestore {
   match /databases/{database}/documents {
-    match /messages/{doc} {
-      allow read, create: if true;
+
+    // 대표님 UID만 열립니다. YOUR_UID_HERE 를 지우고 위 카드에서 복사한 UID를 붙여넣으세요.
+    function isOwner() {
+      return request.auth != null && request.auth.uid == 'YOUR_UID_HERE';
     }
-    match /tasks/{doc} {
-      allow read, create, update: if true;
-    }
-    match /{document=**} {
-      allow read, write: if false;
-    }
+
+    match /messages/{doc} { allow read, create, update, delete: if isOwner(); }
+    match /tasks/{doc}    { allow read, create, update, delete: if isOwner(); }
+    match /agents/{doc}   { allow read, create, update, delete: if isOwner(); }
+
+    match /{document=**} { allow read, write: if false; }
   }
 }
