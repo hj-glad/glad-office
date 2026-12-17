@@ -443,7 +443,7 @@
       <div class="n">1</div>
       <div class="c">
         <h4>Firestore 데이터베이스 만들기</h4>
-        <p>Firebase 콘솔 → 프로젝트 <b>glad-office</b> → <b>Firestore Database</b> → <b>데이터베이스 만들기</b>.<br>위치 <b>asia-northeast3 (서울)</b>, 모드는 <b>프로덕션 모드</b>로 시작하세요. (규칙은 2단계에서 붙입니다)</p>
+        <p><b>이미 만들어져 있으면 이 단계는 건너뛰세요.</b> 새로 만들 때는 Firebase 콘솔 → 프로젝트 <b>glad-office</b> → <b>Firestore Database</b> → <b>데이터베이스 만들기</b>, 위치 <b>asia-northeast3 (서울)</b>, 모드는 <b>프로덕션 모드</b>입니다.</p>
         <a class="linkbtn" href="https://console.firebase.google.com/project/glad-office/firestore" target="_blank" rel="noopener">Firebase 콘솔 열기 ↗</a>
       </div>
     </div>
@@ -452,7 +452,7 @@
       <div class="n">2</div>
       <div class="c">
         <h4>보안 규칙 붙여넣기</h4>
-        <p>Firestore → <b>규칙</b> 탭에 아래를 그대로 붙여넣고 <b>게시</b>. 이 오피스의 채팅·할 일만 열리고 나머지는 모두 잠깁니다.</p>
+        <p>Firestore → <b>규칙</b> 탭에 아래를 그대로 붙여넣고 <b>게시</b>. 이 오피스의 채팅·할 일만 열리고 나머지는 모두 잠깁니다.<br><b>테스트 모드</b>로 만든 데이터베이스는 약 30일 뒤에 스스로 잠기니, 그 전에 꼭 이 규칙으로 바꿔 주세요.</p>
         <div class="code"><button class="copy" type="button" data-copy="rules">복사</button><span id="rulesCode">rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -633,7 +633,7 @@ function renderStats() {
     const who = node.dataset.who;
     const busy = state.tasks.filter(t => t.assignee === who && t.status === "doing").length;
     const todo = state.tasks.filter(t => t.assignee === who && t.status === "todo").length;
-    node.textContent = busy ? `· 진행 ${busy}` : (todo ? `· 대기 ${todo}` : "· 대기");
+    node.textContent = busy ? `· 진행 ${busy}` : (todo ? `· 대기 ${todo}` : "");
   });
   el.teamCount.textContent = "3명 근무 중";
 }
