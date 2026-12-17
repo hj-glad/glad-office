@@ -1,0 +1,236 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "글래드 AI 오피스 (GLAD AI OFFICE)",
+    "version": "1.0.0",
+    "description": "현정(글래드)의 1인 AI 오피스 Firestore API. DOT(ChatGPT)이 사내 채팅방 메시지를 읽고 쓰고, 할 일 보드를 읽고 추가할 수 있습니다. 채널(channel)은 총괄지시 · 글래드의원 · 연우교육 · 가정관리 중 하나이고, 발신자(sender)는 피클 · DOT · 클로드 · 현정 중 하나입니다. 메시지를 보낼 때는 반드시 createdAt(timestampValue, UTC ISO-8601)을 함께 넣어야 채팅에 시간 순서대로 표시됩니다."
+  },
+  "servers": [
+    {
+      "url": "https://firestore.googleapis.com/v1/projects/glad-office/databases/(default)"
+    }
+  ],
+  "paths": {
+    "/documents/messages": {
+      "get": {
+        "operationId": "listMessages",
+        "summary": "사내 채팅방 메시지 읽기",
+        "description": "최근 메시지를 읽습니다. createdAt 내림차순으로 정렬해 최신 대화부터 확인할 수 있습니다.",
+        "parameters": [
+          {
+            "name": "pageSize",
+            "in": "query",
+            "required": false,
+            "description": "가져올 메시지 수 (기본 20, 최대 100)",
+            "schema": { "type": "integer", "default": 20 }
+          },
+          {
+            "name": "orderBy",
+            "in": "query",
+            "required": false,
+            "description": "정렬 기준. 최신순은 createdAt desc",
+            "schema": { "type": "string", "default": "createdAt desc" }
+          },
+          {
+            "name": "key",
+            "in": "query",
+            "required": true,
+            "description": "Firebase 웹 API 키",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "메시지 목록",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "documents": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "name": { "type": "string" },
+                          "fields": {
+                            "type": "object",
+                            "properties": {
+                              "sender": { "type": "object", "properties": { "stringValue": { "type": "string" } } },
+                              "text": { "type": "object", "properties": { "stringValue": { "type": "string" } } },
+                              "channel": { "type": "object", "properties": { "stringValue": { "type": "string" } } },
+                              "createdAt": { "type": "object", "properties": { "timestampValue": { "type": "string" } } }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "sendMessage",
+        "summary": "사내 채팅방에 메시지 보내기",
+        "description": "새 메시지를 남깁니다. sender, text, channel, createdAt 네 필드를 모두 넣습니다.",
+        "parameters": [
+          {
+            "name": "key",
+            "in": "query",
+            "required": true,
+            "description": "Firebase 웹 API 키",
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["fields"],
+                "properties": {
+                  "fields": {
+                    "type": "object",
+                    "required": ["sender", "text", "channel", "createdAt"],
+                    "properties": {
+                      "sender": {
+                        "type": "object",
+                        "description": "보내는 사람",
+                        "properties": {
+                          "stringValue": { "type": "string", "enum": ["피클", "DOT", "클로드", "현정"] }
+                        }
+                      },
+                      "text": {
+                        "type": "object",
+                        "description": "메시지 내용",
+                        "properties": { "stringValue": { "type": "string" } }
+                      },
+                      "channel": {
+                        "type": "object",
+                        "description": "채널",
+                        "properties": {
+                          "stringValue": { "type": "string", "enum": ["총괄지시", "글래드의원", "연우교육", "가정관리"] }
+                        }
+                      },
+                      "createdAt": {
+                        "type": "object",
+                        "description": "보내는 시각 (UTC ISO-8601, 예: 2026-12-18T02:30:00Z)",
+                        "properties": { "timestampValue": { "type": "string" } }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "저장된 메시지 문서",
+            "content": {
+              "application/json": {
+                "schema": { "type": "object", "additionalProperties": true }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/documents/tasks": {
+      "get": {
+        "operationId": "listTasks",
+        "summary": "할 일 보드 읽기",
+        "description": "할 일 목록을 읽습니다. status는 todo(할 일) · doing(진행 중) · done(완료)이고, assignee는 피클 · DOT · 클로드 · 현정 중 하나입니다.",
+        "parameters": [
+          {
+            "name": "pageSize",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "integer", "default": 30 }
+          },
+          {
+            "name": "key",
+            "in": "query",
+            "required": true,
+            "description": "Firebase 웹 API 키",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "할 일 목록",
+            "content": {
+              "application/json": {
+                "schema": { "type": "object", "properties": { "documents": { "type": "array", "items": { "type": "object" } } } }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "createTask",
+        "summary": "할 일 추가",
+        "description": "할 일 보드에 새 항목을 추가합니다. status는 기본 todo입니다.",
+        "parameters": [
+          {
+            "name": "key",
+            "in": "query",
+            "required": true,
+            "description": "Firebase 웹 API 키",
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["fields"],
+                "properties": {
+                  "fields": {
+                    "type": "object",
+                    "required": ["title", "assignee", "status", "channel", "createdAt"],
+                    "properties": {
+                      "title": { "type": "object", "properties": { "stringValue": { "type": "string" } } },
+                      "assignee": {
+                        "type": "object",
+                        "properties": { "stringValue": { "type": "string", "enum": ["피클", "DOT", "클로드", "현정"] } }
+                      },
+                      "status": {
+                        "type": "object",
+                        "properties": { "stringValue": { "type": "string", "enum": ["todo", "doing", "done"] } }
+                      },
+                      "channel": {
+                        "type": "object",
+                        "properties": { "stringValue": { "type": "string", "enum": ["총괄지시", "글래드의원", "연우교육", "가정관리"] } }
+                      },
+                      "createdAt": {
+                        "type": "object",
+                        "properties": { "timestampValue": { "type": "string" } }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "저장된 할 일 문서",
+            "content": {
+              "application/json": {
+                "schema": { "type": "object", "additionalProperties": true }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
